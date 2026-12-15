@@ -6,7 +6,7 @@ How do food prices differ across items, states and outlet types in Nigeria, and 
 Food prices in Nigeria differ by item, location and type of outlet. Policymakers, traders and consumers need a clear view of where prices vary most and which way they are heading.
 
 ## Data
-Nigerian food price records by date, state, local government area, outlet type and food item, from **November 2024 to June 2025** (`NFPT Complete Dataset.csv`). The file contained **365,187 duplicate rows**, which were removed.
+Nigerian food price records by date, state, local government area, outlet type and food item, from **26 November 2024 to 26 June 2025** (`NFPT Complete Dataset.csv`). The file had 1,267,380 rows, of which **365,187 were duplicates** and were removed, leaving **902,193 rows** covering 37 states, 10 food items and 9 outlet types. 87% of the remaining rows are retail prices, with the rest wholesale or farmgate.
 
 ## Method
 1. Removed duplicates and checked for missing values.
@@ -16,18 +16,21 @@ Nigerian food price records by date, state, local government area, outlet type a
 5. Built a simple price index, with the first month set to 100, to track price movement.
 
 ## Findings
-- **The average price index fell about 9%** between November 2024 and June 2025.
-- **Prices varied most for maize (about 50%) and least for garri (about 14%).** This spread includes differences between places as well as over time.
-- Average prices differ across states and outlet types. See the pivot table and charts in the notebook.
+- **The average price index fell about 9%** between November 2024 and June 2025 (from 100 to 91.2), after a small rise in December. Using retail prices only gives the same result (100 to 90.9).
+- **Prices varied most for maize (yellow and white, about 50% each) and least for garri (about 14%).** Sorghum (about 35%) and yam (about 30%) came next. This spread includes differences between places as well as over time.
+- **Prices differ widely by state.** The average white maize price was about 3.3 times higher in Imo (about 2,051) than in Gombe (about 621). Imported rice ranged from about 1,683 in Ogun to about 3,208 in Akwa Ibom, and garri varied least, from about 726 in Rivers to about 996 in Anambra.
+- Outlet types also differ. See the charts in the notebook.
 
 ## Recommendations
-1. Track maize closely, since its price varies the most.
+1. Track maize and sorghum closely, since their prices vary the most.
 2. Compare states and outlet types before choosing where to buy.
 3. Collect a longer series before drawing conclusions about seasons.
 
 ## Limits
 - Eight months of data cannot show a seasonal pattern.
-- The index is a simple average across items. It is not an official inflation measure.
+- November 2024 holds only about 17,000 rows (from 26 November), against 95,000 to 149,000 in other months, so the base month is a partial month.
+- Retail, wholesale and farmgate prices are averaged together, and prices for different items are in different units. Treat the index as a rough guide.
+- The index is a simple average of raw prices across items. It is not an official inflation measure, and it can move if the mix of items, states or outlets surveyed changes from month to month.
 
 ## Tools
 Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook
